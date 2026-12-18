@@ -481,6 +481,29 @@ html { accent-color: #3346D3; }
   .f-line ul { gap: 8px 20px; }
 }
 
+/* ---------- Team ---------- */
+.team { padding-top: var(--gap); }
+.tm-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; }
+.tm-h { grid-column: 1 / span 4; position: sticky; top: 96px; }
+.tm-card {
+  grid-column: 5 / span 8; background: var(--step); padding: clamp(24px, 3vw, 40px);
+  display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(24px, 3vw, 40px); align-items: start;
+}
+.tm-photo { display: block; aspect-ratio: 1; overflow: hidden; background: var(--film); }
+.tm-photo img { width: 100%; height: 100%; object-fit: cover; }
+.tm-text h3 { font-size: var(--t-m); letter-spacing: -0.02em; line-height: 1.15; }
+.tm-role { margin-top: 4px; color: var(--muted); font-size: var(--t-xs); }
+.tm-text p:last-child { margin-top: 16px; max-width: 52ch; }
+@media (max-width: 900px) {
+  .tm-grid { grid-template-columns: 1fr; }
+  .tm-h, .tm-card { grid-column: 1; position: static; }
+  .tm-card { margin-top: 32px; }
+}
+@media (max-width: 640px) {
+  .tm-card { grid-template-columns: 1fr; }
+  .tm-photo { width: 120px; }
+}
+
 /* ---------- Motion (the reduced page is the finished page) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .js .rise { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-expo); }
